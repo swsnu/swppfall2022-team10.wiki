@@ -8,19 +8,15 @@ Version major.minor
 
 ## Document Revision History
 
----
-
-- **Rev. 1.0 2022-10-29 - initial version**
+Rev. 1.0 2022-10-29 - initial version
 
 ## Members
 
----
-
-         **김수빈,  염준영,  최서린,  편진희**
+김수빈,  염준영,  최서린,  편진희
 
 ## System Architecture
 
----
+![1.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/23fe9339-83be-4f87-ac0c-7a9e70875d35/1.jpg)
 
 Here is MVC of Be A Family.
 
