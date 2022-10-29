@@ -4,7 +4,7 @@ Design and Planning Document
 
 22/10/29,
 
-Version major.minor
+Version 1.0
 
 ## Document Revision History
 
@@ -16,11 +16,9 @@ Rev. 1.0 2022-10-29 - initial version
 
 ## System Architecture
 
-![1.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/23fe9339-83be-4f87-ac0c-7a9e70875d35/1.jpg)
-
 Here is MVC of Be A Family.
 
-![1.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/23fe9339-83be-4f87-ac0c-7a9e70875d35/1.jpg)
+![1](https://user-images.githubusercontent.com/54950413/198819890-18fcf7e1-65ae-47c7-a790-f99745204577.jpg)
 
 There are 17 views and 5 models. 
 
@@ -28,19 +26,21 @@ There are 17 views and 5 models.
 
 Here is Entity-Relationship diagram for model design.
 
-![2.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/db8af6f5-f836-4ad4-908f-29a0834ebc07/2.jpg)
+![2](https://user-images.githubusercontent.com/54950413/198819896-9c8d3be7-1729-4d54-b0c2-67353ee95d00.jpg)
+
 
 Rectangle stands for an entity set, ellipse stands for relationship between entities. Number next to line shows the cardinality constraints. Underlined attributes in entity sets are the primary key. 
 
 The following is relation schema that shows the structure of Django models.
 
-![3.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/aa51f3fc-a051-4cee-8506-c6f3d426bc71/3.jpg)
+![3](https://user-images.githubusercontent.com/54950413/198819900-94f2b4a0-3da7-41fe-97b6-ca9055cc6d5c.jpg)
+
 
 Rectangle represents relation schema. Attributes and methods are listed inside relations. Underlined attribute represents primary key and foreign keys are indicated by arrow. Several methods can be added to a model during development process. 
 
 ### View
+![Untitled](https://user-images.githubusercontent.com/54950413/198819902-297302f2-1d28-4d69-97e0-831126b611b9.png)
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ad12fd6c-9643-4bae-a1e1-e016fb4def73/Untitled.png)
 
 1. Main page - Posts for Stray Animals (‘/’)
     - Show Posts for Stray Animals
@@ -132,7 +132,8 @@ Rectangle represents relation schema. Attributes and methods are listed inside r
 
 ### Controller
 
-![Controller.drawio (1).png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f7b9195b-edf4-4d59-baaf-761e70d9e38b/Controller.drawio_(1).png)
+![Controller drawio_(1)](https://user-images.githubusercontent.com/54950413/198819911-2f46547d-7a36-4926-9d15-810d6611aaa1.png)
+
 
 ## Design Details
 
@@ -142,7 +143,8 @@ Rectangle represents relation schema. Attributes and methods are listed inside r
 
 **Frontend Components**
 
-![sss.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b0cbff6a-303a-4a7b-9724-2b93161d2b06/sss.jpg)
+![sss](https://user-images.githubusercontent.com/54950413/198819913-ce8d7785-9314-4b97-b816-955f8af06c38.jpg)
+
 
 **Frontend Algorithms**
 
@@ -242,17 +244,55 @@ Rectangle represents relation schema. Attributes and methods are listed inside r
 
 Here are relations between components. We represent aggregation and composition relations using UML notations. Normal arrow shows the transition. 
 
-![pl.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/88a0e2a2-48bb-4802-89be-da00e4cad4b7/pl.jpg)
+![pl](https://user-images.githubusercontent.com/54950413/198819918-e026c495-6579-4893-8eb1-247f547919d2.jpg)
+
 
 ### Backend Design
 
+| URI | GET | POST | PUT | DELETE |
+| --- | --- | --- | --- | --- |
+| /api/posts | Get article list | create new article | X | X |
+| /api/posts/:id | Get specified article or return 404 | X | edit article | delete article |
+| /api/reviews | Get review list | create new review | X | X |
+| /api/reviews/:id | Get review | X | X | X |
+| /api/comments | X | create new comment | X | X |
+| /api/comments/:id | X | X | edit comment | delete comment |
+| /api/questions | Get questions list | create new question | X | X |
+| /api/questions/:id | X | X | edit question | delete question |
+| /api/login | X | Try to login | X | X |
+| /api/logout | X | Try to logout | X | X |
+| /api/users | X | create new user (signup) | X | X |
+| /api/users/:id | Get user info | X | edit user info | delete user |
+| /api/announcement | Get announcement info | X | X | X |
+| /api/apply | Get application list | Create new application request | X | X |
+| /api/apply/:id | Get application info | X | accept/reject application | X |
+
+
 ## Implementation Plan
 
----
+| Page | Feature | Difficulty | Time(mins) | Sprint | Person | Challenge |
+| --- | --- | --- | --- | --- | --- | --- |
+| Layout | Website Layout | 4 | 120 | Sprint2 | 최서린 |  |
+| Posts | Posts for strayed animals | 3 | 120 | Sprint2 | 최서린, 염준영 | Place the photo. Show appropriate components to users.  |
+| PostDetail | Post detail | 5 | 90 | Sprint2 | 최서린, 염준영 |  |
+| Reviews | Adoption Reviews | 3 | 90 | Sprint2 | 최서린 |  |
+| My Posts/Apply/Reply | My Posts/Apply/Reply | 4 | 90 | Sprint3 | 김수빈 |  |
+| PostDetail | Submit request form | 3 | 90 | Sprint3 | 최서린 |  |
+| CreatePost | Create Post | 3 | 90 | Sprint3 | 편진희 | Upload photo |
+| EditPost | Edit Post | 3 | 90 | Sprint3 | 염준영 |  |
+| Reviews | Adoption Review Modal | 4 | 120 | Sprint3 | 김수빈 |  |
+| CreateReview | Create Review Post | 3 | 60 | Sprint3 | 편진희 | Upload Photo |
+| MyInfo | Show user profile | 2 | 30 | Sprint4 | 김수빈 |  |
+| Qna | View FAQ and questions | 3 | 60 | Sprint4 | 염준영 |  |
+| CreateQna | Post a question to QnA board | 3 | 60 | Sprint4 | 김수빈 |  |
+| QnaDetail | View detail question | 5 | 90 | Sprint4 | 김수빈 | Comment Upload and Render comment |
+| Adoption Process | Introduction to adoption process | 1 | 30 | Sprint4 | 염준영 |  |
+| Login | Login | 3 | 60 | Sprint4 | 편진희 |  |
+| Signup | Signup | 3 | 60 | Sprint4 | 편진희 | User authentication |
 
 ## Testing Plan
 
----
+
 
 ### Unit testing
 
