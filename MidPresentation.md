@@ -14,4 +14,5 @@ For Midpresentation, Team 10(Be A Family) will display key features of our proje
  - Review Create Page
 
 
-Frontend implementations will be made for pages mentioned above. Also, models for 'Post' and 'Review' will 
+Frontend implementations will be made for pages mentioned above. Also, models for 'Post' and 'Review' will be made in backend. 
+We plan to integrate frontend/backend and demonstrate key features in class. 
